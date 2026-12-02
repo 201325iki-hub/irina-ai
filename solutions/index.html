@@ -1171,24 +1171,21 @@
     };
     chooseChannel.addEventListener('click', openChannelChooser);
     contactForm.addEventListener('submit', event => { event.preventDefault(); openChannelChooser(); });
-    const copyPreparedText = async text => {
-      try { await navigator.clipboard.writeText(text); return true; }
-      catch { return false; }
-    };
-    const sendPreparedMessage = async channel => {
-      if (!contactComplete()) return;
-      trackContactGoal('contact_channel_' + channel);
-      const message = buildPreparedMessage();
-      preparedMessage.value = message;
-      preparedWrap.hidden = false;
-      let url = contactChannels[channel];
-      if (channel === 'whatsapp') url += `?text=${encodeURIComponent(message)}`;
-      if (['telegram', 'max', 'vk'].includes(channel)) {
-        const copied = await copyPreparedText(message);
-        document.querySelector('#channel-status').textContent = copied ? contactCopy[contactLanguage()].prepared : contactCopy[contactLanguage()].manual;
-      }
-      window.open(url, '_blank', 'noopener');
-    };
+    
+    const chooserLabels={ru:['Текст обращения','Скопировать текст','Текст скопирован. Вставьте его в чат (Ctrl + V).','Не удалось скопировать автоматически. Выделите текст и скопируйте вручную.'],en:['Enquiry text','Copy text','Copied. Paste into the chat (Ctrl + V).','Automatic copying failed. Select and copy the text manually.'],it:['Testo della richiesta','Copia testo','Testo copiato. Incollalo nella chat (Ctrl + V).','Copia automatica non riuscita. Seleziona e copia il testo manualmente.']};
+    const channelPreview=document.createElement('div');
+    channelPreview.style.cssText='margin:12px 0;display:grid;gap:8px;min-width:0';
+    channelPreview.innerHTML='<label for="channel-prepared-text" data-contact-i18n></label><textarea id="channel-prepared-text" readonly rows="4" style="box-sizing:border-box;width:100%;max-width:100%;font:inherit;padding:10px;border-radius:8px;resize:vertical;color:#222;background:#fff"></textarea><button type="button" data-contact-i18n style="font:inherit;padding:10px;border-radius:8px;cursor:pointer"></button>';
+    channelModal.querySelector('.channel-options').before(channelPreview);
+    const previewText=channelPreview.querySelector('textarea'), copyButton=channelPreview.querySelector('button'), channelStatus=channelModal.querySelector('#channel-status');
+    const labels=()=>chooserLabels[contactLanguage()];
+    const refreshPreview=()=>{previewText.value=preparedMessage.value;channelPreview.querySelector('label').textContent=labels()[0];copyButton.textContent=labels()[1]};
+    new MutationObserver(()=>{if(channelModal.getAttribute('aria-hidden')==='false')refreshPreview()}).observe(channelModal,{attributes:true,attributeFilter:['aria-hidden']});
+    document.addEventListener('irina-language-change',refreshPreview);refreshPreview();
+    const copySync=()=>{previewText.focus();previewText.select();previewText.setSelectionRange(0,previewText.value.length);try{return document.execCommand('copy')}catch{return false}};
+    const copyForChannel=()=>{const copied=copySync();if(copied){channelStatus.textContent=labels()[2];return Promise.resolve(true)}if(navigator.clipboard?.writeText)return navigator.clipboard.writeText(previewText.value).then(()=>{channelStatus.textContent=labels()[2];return true},()=>{channelStatus.textContent=labels()[3];return false});channelStatus.textContent=labels()[3];return Promise.resolve(false)};
+    copyButton.addEventListener('click',()=>{refreshPreview();copyForChannel()});
+    const sendPreparedMessage=channel=>{if(!contactComplete())return;trackContactGoal('contact_channel_'+channel);refreshPreview();let url=contactChannels[channel];if(channel==='whatsapp'){window.open(url+'?text='+encodeURIComponent(previewText.value),'_blank','noopener');return}if(['telegram','max','vk'].includes(channel)){copyForChannel();window.open(url,'_blank','noopener')}};
     channelModal.querySelectorAll('button[data-channel]').forEach(button => button.addEventListener('click', () => sendPreparedMessage(button.dataset.channel)));
     channelModal.querySelector('a[data-channel="email"]').addEventListener('click', () => { if (contactComplete()) trackContactGoal('contact_channel_email'); });
     
