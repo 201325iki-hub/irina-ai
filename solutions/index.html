@@ -991,7 +991,7 @@
       <p><strong>Оператор:</strong> ООО «Чистая вода-ПФО», ИНН 1831136725, ОГРН 1091831004990. Адрес: Удмуртская Республика, г. Ижевск, ул. Красная, д. 156, кв. 59.</p>
       <p>Текущая версия лендинга содержит короткую форму, но не сохраняет введённые данные в собственной базе. После двух подтверждений браузер готовит текст обращения, а посетитель выбирает внешний сервис и самостоятельно подтверждает отправку.</p>
       <p>Цель возможной обработки полученных обращений — ответить посетителю, уточнить задачу и обсудить возможное оказание услуг. Для первичного ответа могут использоваться имя, выбранный способ связи и сведения о задаче, добровольно переданные самим посетителем.</p>
-      <p>Отозвать согласие или задать вопрос об обработке данных можно по адресу <a href="mailto:20.13.25.iki@gmail.com">20.13.25.iki@gmail.com</a>. Не передавайте пароли, платёжные сведения, медицинские данные и другую информацию, не требующуюся для первичной консультации.</p>
+      <p>Отозвать согласие или задать вопрос об обработке данных можно по адресу <a href="mailto:irinawayb201325@gmail.com">irinawayb201325@gmail.com</a>. Не передавайте пароли, платёжные сведения, медицинские данные и другую информацию, не требующуюся для первичной консультации.</p>
       <p>Правовая основа: <a href="https://base.garant.ru/12148567/" target="_blank" rel="noopener noreferrer">Федеральный закон от 27.07.2006 № 152-ФЗ «О персональных данных»</a>.</p>
     </div>
   </div>
@@ -1001,7 +1001,7 @@
       <button class="close-modal" type="button" aria-label="Закрыть">×</button>
       <h2 id="consent-title">Согласие на обработку персональных данных</h2>
       <p>Передавая Ирине сведения через выбранный мессенджер или электронную почту, посетитель свободно, своей волей и в своём интересе соглашается на обработку предоставленных им данных в объёме, необходимом для ответа на обращение и обсуждения задачи.</p>
-      <p>Обработка может включать получение, систематизацию, хранение на время деловой переписки, использование для ответа и удаление. Согласие действует до достижения цели обращения либо до его отзыва по адресу <a href="mailto:20.13.25.iki@gmail.com">20.13.25.iki@gmail.com</a>, если иной срок хранения не требуется по закону или договору.</p>
+      <p>Обработка может включать получение, систематизацию, хранение на время деловой переписки, использование для ответа и удаление. Согласие действует до достижения цели обращения либо до его отзыва по адресу <a href="mailto:irinawayb201325@gmail.com">irinawayb201325@gmail.com</a>, если иной срок хранения не требуется по закону или договору.</p>
       <p>Переход в WhatsApp, Telegram или MAX означает также использование соответствующего внешнего сервиса на его условиях. Перед отправкой сообщения посетителю следует ознакомиться с правилами выбранного сервиса.</p>
     </div>
   </div>
@@ -1097,7 +1097,7 @@
       whatsapp: 'https://wa.me/79127630299',
       max: 'https://max.ru/u/f9LHodD0cOLam7rHWCiFmnHQAslcCxm8ibT0nnoDO153oOt2m2lwgbKu2dY',
       vk: 'https://vk.ru/id861710891',
-      email: 'mailto:20.13.25.iki@gmail.com'
+      email: 'mailto:irinawayb201325@gmail.com'
     };
     // Same named goals as the main page; only with affirmative analytics consent.
     const trackContactGoal = (eventName) => {
@@ -1159,7 +1159,7 @@
       preparedMessage.value = message;
       
       const gmailUrl = new URL('https://mail.google.com/mail/');
-      gmailUrl.search = new URLSearchParams({ view: 'cm', fs: '1', to: '20.13.25.iki@gmail.com', su: 'Запрос с сайта', body: message }).toString();
+      gmailUrl.search = new URLSearchParams({ view: 'cm', fs: '1', to: 'irinawayb201325@gmail.com', su: 'Запрос с сайта', body: message }).toString();
       channelModal.querySelector('[data-channel="email"]').href = gmailUrl.toString();
       preparedWrap.hidden = false;
       contactStatus.textContent = contactCopy[contactLanguage()].prepared;
@@ -1361,5 +1361,5 @@
   else main();
 })();
 </script>
-<script>(function(){const f=document.getElementById('recommendation-form');f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;const d=new FormData(f);const body=['Компания: '+d.get('company'),'Имя: '+d.get('name'),'Должность: '+d.get('role'),'Оценка: '+d.getAll('quality').join('; '),'Рекомендация: '+d.get('comment'),'Согласие на обработку: да','Разрешение публикации: '+(d.has('publication')?'да':'нет')].join('\n');location.href='mailto:20.13.25.iki@gmail.com?subject='+encodeURIComponent('Рекомендация клиента')+'&body='+encodeURIComponent(body);});})();</script></body>
+<script>(function(){const f=document.getElementById('recommendation-form');f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;const d=new FormData(f);const body=['Компания: '+d.get('company'),'Имя: '+d.get('name'),'Должность: '+d.get('role'),'Оценка: '+d.getAll('quality').join('; '),'Рекомендация: '+d.get('comment'),'Согласие на обработку: да','Разрешение публикации: '+(d.has('publication')?'да':'нет')].join('\n');location.href='mailto:irinawayb201325@gmail.com?subject='+encodeURIComponent('Рекомендация клиента')+'&body='+encodeURIComponent(body);});})();</script></body>
 </html>
